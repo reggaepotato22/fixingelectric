@@ -25,9 +25,6 @@ const Contact = () => {
     };
 
     try {
-      // DEMO: Using mock backend endpoint
-      // This will log form submissions to console
-      // See supabase/functions/contact-demo/index.ts for production setup instructions
       const response = await fetch("/api/contact-demo", {
         method: "POST",
         headers: {
@@ -47,8 +44,7 @@ const Contact = () => {
       } else {
         throw new Error(result.error || "Failed to submit");
       }
-    } catch (error) {
-      console.error("Form submission error:", error);
+    } catch {
       toast({
         title: "Submission Error",
         description: "Please try again or call us directly.",
@@ -63,7 +59,6 @@ const Contact = () => {
     <section id="contact" className="py-24 bg-gradient-to-b from-muted to-background">
       <div className="container mx-auto px-4">
         <div className="grid lg:grid-cols-2 gap-16 items-start">
-          {/* Left side - Contact Info */}
           <div className="space-y-8 animate-fade-in-up">
             <div className="space-y-4">
               <span className="text-primary font-bold text-sm uppercase tracking-wider">
@@ -80,12 +75,25 @@ const Contact = () => {
             <div className="space-y-6 pt-8">
               <div className="flex items-start gap-4 group">
                 <div className="p-3 bg-primary/10 rounded-xl group-hover:bg-primary/20 transition-colors duration-300">
+                  <MapPin className="w-6 h-6 text-primary" />
+                </div>
+                <div>
+                  <h4 className="font-semibold mb-1">Location</h4>
+                  <p className="text-muted-foreground">
+                    6901 Brunswick Ave N<br />
+                    Brooklyn Park, MN 55429
+                  </p>
+                </div>
+              </div>
+
+              <div className="flex items-start gap-4 group">
+                <div className="p-3 bg-primary/10 rounded-xl group-hover:bg-primary/20 transition-colors duration-300">
                   <Phone className="w-6 h-6 text-primary" />
                 </div>
                 <div>
                   <h4 className="font-semibold mb-1">Phone</h4>
-                  <p className="text-muted-foreground">+1 (555) 123-4567</p>
-                  <p className="text-sm text-muted-foreground">24/7 Emergency Line</p>
+                  <p className="text-muted-foreground">+1-763-485-8158</p>
+                  <p className="text-sm text-muted-foreground">24/7 Emergency Line (Closed Saturdays)</p>
                 </div>
               </div>
 
@@ -95,25 +103,13 @@ const Contact = () => {
                 </div>
                 <div>
                   <h4 className="font-semibold mb-1">Email</h4>
-                  <p className="text-muted-foreground">info@fixingelectric.com</p>
+                  <p className="text-muted-foreground">service@fixingelectric.com</p>
                   <p className="text-sm text-muted-foreground">We respond within 24 hours</p>
-                </div>
-              </div>
-
-              <div className="flex items-start gap-4 group">
-                <div className="p-3 bg-primary/10 rounded-xl group-hover:bg-primary/20 transition-colors duration-300">
-                  <MapPin className="w-6 h-6 text-primary" />
-                </div>
-                <div>
-                  <h4 className="font-semibold mb-1">Service Area</h4>
-                  <p className="text-muted-foreground">Serving All Local Areas</p>
-                  <p className="text-sm text-muted-foreground">Residential, Commercial & Industrial</p>
                 </div>
               </div>
             </div>
           </div>
 
-          {/* Right side - Contact Form */}
           <div className="bg-card p-8 rounded-2xl shadow-xl border-2 border-border animate-fade-in-up">
             <form onSubmit={handleSubmit} className="space-y-6">
               <div>
@@ -151,7 +147,7 @@ const Contact = () => {
                   id="phone"
                   name="phone"
                   type="tel"
-                  placeholder="+1 (234) 112-1234"
+                  placeholder="+1 (763) 485-8158"
                   required
                   className="border-2 focus:border-primary"
                 />
@@ -166,9 +162,11 @@ const Contact = () => {
                     <SelectValue placeholder="Select a service" />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="repair">Electrical Repair</SelectItem>
-                    <SelectItem value="installation">Electrical Installation</SelectItem>
-                    <SelectItem value="inquiry">Make an Inquiry</SelectItem>
+                    <SelectItem value="residential">Residential Service</SelectItem>
+                    <SelectItem value="commercial">Commercial Service</SelectItem>
+                    <SelectItem value="industrial">Industrial Service</SelectItem>
+                    <SelectItem value="repair">Repair / Upgrade</SelectItem>
+                    <SelectItem value="inquiry">General Inquiry</SelectItem>
                   </SelectContent>
                 </Select>
               </div>
@@ -196,7 +194,7 @@ const Contact = () => {
                 <Textarea
                   id="details"
                   name="details"
-                  placeholder="e.g., My bulbs are flickering"
+                  placeholder="e.g., I need lighting upgrades or circuit breaker repair"
                   rows={4}
                   required
                   className="border-2 focus:border-primary"
