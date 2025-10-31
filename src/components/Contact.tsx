@@ -4,16 +4,59 @@ import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Phone, Mail, MapPin } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
+import { useState } from "react";
 
 const Contact = () => {
   const { toast } = useToast();
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    toast({
-      title: "Request Submitted!",
-      description: "We'll get back to you within 24 hours.",
-    });
+    setIsSubmitting(true);
+
+    const formData = new FormData(e.currentTarget);
+    const data = {
+      name: formData.get("name"),
+      email: formData.get("email"),
+      phone: formData.get("phone"),
+      service: formData.get("service"),
+      premise: formData.get("premise"),
+      details: formData.get("details"),
+    };
+
+    try {
+      // DEMO: Using mock backend endpoint
+      // This will log form submissions to console
+      // See supabase/functions/contact-demo/index.ts for production setup instructions
+      const response = await fetch("/api/contact-demo", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(data),
+      });
+
+      const result = await response.json();
+
+      if (response.ok) {
+        toast({
+          title: "Request Submitted!",
+          description: "We'll get back to you within 24 hours.",
+        });
+        e.currentTarget.reset();
+      } else {
+        throw new Error(result.error || "Failed to submit");
+      }
+    } catch (error) {
+      console.error("Form submission error:", error);
+      toast({
+        title: "Submission Error",
+        description: "Please try again or call us directly.",
+        variant: "destructive",
+      });
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -79,6 +122,7 @@ const Contact = () => {
                 </label>
                 <Input
                   id="name"
+                  name="name"
                   placeholder="Your full name"
                   required
                   className="border-2 focus:border-primary"
@@ -91,6 +135,7 @@ const Contact = () => {
                 </label>
                 <Input
                   id="email"
+                  name="email"
                   type="email"
                   placeholder="your.email@example.com"
                   required
@@ -104,6 +149,7 @@ const Contact = () => {
                 </label>
                 <Input
                   id="phone"
+                  name="phone"
                   type="tel"
                   placeholder="+1 (234) 112-1234"
                   required
@@ -115,7 +161,7 @@ const Contact = () => {
                 <label htmlFor="service" className="block text-sm font-medium mb-2">
                   Service Needed *
                 </label>
-                <Select required>
+                <Select name="service" required>
                   <SelectTrigger className="border-2 focus:border-primary">
                     <SelectValue placeholder="Select a service" />
                   </SelectTrigger>
@@ -131,7 +177,7 @@ const Contact = () => {
                 <label htmlFor="premise" className="block text-sm font-medium mb-2">
                   Premise Type *
                 </label>
-                <Select required>
+                <Select name="premise" required>
                   <SelectTrigger className="border-2 focus:border-primary">
                     <SelectValue placeholder="Select premise type" />
                   </SelectTrigger>
@@ -149,6 +195,7 @@ const Contact = () => {
                 </label>
                 <Textarea
                   id="details"
+                  name="details"
                   placeholder="e.g., My bulbs are flickering"
                   rows={4}
                   required
@@ -159,9 +206,10 @@ const Contact = () => {
               <Button
                 type="submit"
                 size="lg"
-                className="w-full bg-primary hover:bg-primary/90 text-primary-foreground font-semibold py-6 text-lg shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105"
+                disabled={isSubmitting}
+                className="w-full bg-primary hover:bg-primary/90 text-primary-foreground font-semibold py-6 text-lg shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105 disabled:opacity-50 disabled:cursor-not-allowed"
               >
-                Submit Request
+                {isSubmitting ? "Submitting..." : "Submit Request"}
               </Button>
             </form>
           </div>
