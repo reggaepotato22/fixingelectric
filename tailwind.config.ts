@@ -80,10 +80,41 @@ export default {
             height: "0",
           },
         },
+        "glow": {
+          "0%, 100%": {
+            filter: "brightness(1) drop-shadow(0 0 20px hsl(38 100% 50% / 0.3))",
+          },
+          "50%": {
+            filter: "brightness(1.3) drop-shadow(0 0 40px hsl(38 100% 50% / 0.8))",
+          },
+        },
+        "pulse-glow": {
+          "0%, 100%": {
+            opacity: "0.5",
+            transform: "scale(1)",
+          },
+          "50%": {
+            opacity: "1",
+            transform: "scale(1.1)",
+          },
+        },
+        "fade-in-up": {
+          "0%": {
+            opacity: "0",
+            transform: "translateY(30px)",
+          },
+          "100%": {
+            opacity: "1",
+            transform: "translateY(0)",
+          },
+        },
       },
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",
         "accordion-up": "accordion-up 0.2s ease-out",
+        "glow": "glow 2s ease-in-out infinite",
+        "pulse-glow": "pulse-glow 2s ease-in-out infinite",
+        "fade-in-up": "fade-in-up 0.6s ease-out",
       },
     },
   },

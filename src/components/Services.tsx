@@ -1,0 +1,99 @@
+import { Zap, Home, Building2, Plug, Lightbulb, Shield } from "lucide-react";
+import { Card, CardContent } from "@/components/ui/card";
+
+const services = [
+  {
+    icon: Home,
+    title: "Residential Services",
+    description: "Full residential wiring, smart home automation, garage wiring, lighting, and more.",
+    features: ["Home Wiring", "Smart Automation", "Lighting Design", "Panel Upgrades"]
+  },
+  {
+    icon: Building2,
+    title: "Commercial Services",
+    description: "Office power and lighting, commercial wiring, generators, and electrical systems.",
+    features: ["Office Wiring", "Power Systems", "Emergency Lighting", "Data Centers"]
+  },
+  {
+    icon: Zap,
+    title: "Electrical Repair",
+    description: "Quick diagnosis and repair of all electrical issues with same-day service.",
+    features: ["Circuit Repairs", "Fault Finding", "Same-Day Service", "Emergency Repairs"]
+  },
+  {
+    icon: Plug,
+    title: "Installation Services",
+    description: "Professional installation of EV chargers, appliances, pools, hot tubs, and solar.",
+    features: ["EV Chargers", "Solar Systems", "Pool/Hot Tub", "Appliances"]
+  },
+  {
+    icon: Lightbulb,
+    title: "Lighting Solutions",
+    description: "Recessed cans, accent lighting, outdoor lighting, and energy-efficient solutions.",
+    features: ["LED Lighting", "Accent Lights", "Outdoor Lights", "Smart Controls"]
+  },
+  {
+    icon: Shield,
+    title: "Safety & Protection",
+    description: "Surge protection, circuit breakers, electrical inspections, and safety upgrades.",
+    features: ["Surge Protection", "Safety Inspections", "GFCI/AFCI", "Code Compliance"]
+  },
+];
+
+const Services = () => {
+  return (
+    <section id="services" className="py-24 bg-background">
+      <div className="container mx-auto px-4">
+        <div className="text-center mb-16 space-y-4 animate-fade-in-up">
+          <span className="text-primary font-bold text-sm uppercase tracking-wider">
+            Our Services
+          </span>
+          <h2 className="text-4xl lg:text-5xl font-bold">
+            Complete Electrical Solutions
+          </h2>
+          <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
+            From residential repairs to commercial installations, we handle all your electrical needs with expertise and care.
+          </p>
+        </div>
+
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+          {services.map((service, index) => {
+            const Icon = service.icon;
+            return (
+              <Card 
+                key={index}
+                className="group hover:shadow-xl transition-all duration-300 hover:scale-105 border-2 hover:border-primary/50 bg-card"
+                style={{ animationDelay: `${index * 100}ms` }}
+              >
+                <CardContent className="p-8">
+                  <div className="mb-6 inline-flex p-4 bg-primary/10 rounded-2xl group-hover:bg-primary/20 transition-colors duration-300">
+                    <Icon className="w-8 h-8 text-primary" />
+                  </div>
+                  
+                  <h3 className="text-2xl font-bold mb-3 group-hover:text-primary transition-colors duration-300">
+                    {service.title}
+                  </h3>
+                  
+                  <p className="text-muted-foreground mb-6">
+                    {service.description}
+                  </p>
+
+                  <ul className="space-y-2">
+                    {service.features.map((feature, i) => (
+                      <li key={i} className="flex items-center text-sm text-foreground">
+                        <span className="w-1.5 h-1.5 bg-primary rounded-full mr-3" />
+                        {feature}
+                      </li>
+                    ))}
+                  </ul>
+                </CardContent>
+              </Card>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default Services;
