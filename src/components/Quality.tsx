@@ -25,7 +25,7 @@ const qualities = [
 
 const Quality = () => {
   return (
-    <section className="py-24 bg-secondary text-secondary-foreground relative overflow-hidden">
+    <section id="about" className="py-24 bg-secondary text-secondary-foreground relative overflow-hidden">
       {/* Decorative elements */}
       <div className="absolute inset-0 opacity-5">
         <div className="absolute top-0 left-0 w-96 h-96 bg-primary rounded-full blur-3xl" />

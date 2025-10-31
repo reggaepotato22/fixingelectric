@@ -5,7 +5,7 @@ const Hero = () => {
   const [isGlowing, setIsGlowing] = useState(false);
 
   return (
-    <section className="relative min-h-screen flex items-center justify-center bg-gradient-to-b from-background to-muted overflow-hidden">
+    <section id="hero" className="relative min-h-screen flex items-center justify-center bg-gradient-to-b from-background to-muted overflow-hidden">
       {/* Background decorative elements */}
       <div className="absolute inset-0 overflow-hidden">
         <div className="absolute top-20 left-10 w-72 h-72 bg-primary/10 rounded-full blur-3xl animate-pulse-glow" />
