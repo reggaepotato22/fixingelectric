@@ -7,42 +7,42 @@ const services = [
     title: "Residential Services",
     description: "Full residential wiring, smart home automation, garage wiring, lighting, and more.",
     features: ["Home Wiring", "Smart Automation", "Lighting Design", "Panel Upgrades"],
-    image: "public/img5.jpg"
+    image: "public/images/img5.jpg"
   },
   {
     icon: Building2,
     title: "Commercial Services",
     description: "Office power and lighting, commercial wiring, generators, and electrical systems.",
     features: ["Office Wiring", "Power Systems", "Emergency Lighting", "Data Centers"],
-    image: "public/img4.jpg"
+    image: "public/images/img4.jpg"
   },
   {
     icon: Zap,
     title: "Electrical Repair",
     description: "Quick diagnosis and repair of all electrical issues with same-day service.",
     features: ["Circuit Repairs", "Fault Finding", "Same-Day Service", "Emergency Repairs"],
-    image: "public/img3.jpg"
+    image: "public/images/img3.jpg"
   },
   {
     icon: Plug,
     title: "Installation Services",
     description: "Professional installation of EV chargers, appliances, pools, hot tubs, and solar.",
     features: ["EV Chargers", "Solar Systems", "Pool/Hot Tub", "Appliances"],
-    image: "public/img6.jpg"
+    image: "public/images/img6.jpg"
   },
   {
     icon: Lightbulb,
     title: "Lighting Solutions",
     description: "Recessed cans, accent lighting, outdoor lighting, and energy-efficient solutions.",
     features: ["LED Lighting", "Accent Lights", "Outdoor Lights", "Smart Controls"],
-    image: "public/img7.jpg"
+    image: "public/images/img7.jpg"
   },
   {
     icon: Shield,
     title: "Safety & Protection",
     description: "Surge protection, circuit breakers, electrical inspections, and safety upgrades.",
     features: ["Surge Protection", "Safety Inspections", "GFCI/AFCI", "Code Compliance"],
-    image: "public/image.png"
+    image: "public/images/image.png"
   },
 ];
 
